@@ -1,0 +1,43 @@
+Ficha Breve de Entrega (Anexo B)
+Copia esta estructura en **LibreOffice Writer**, completa los campos pendientes entre corchetes y expórtala como `docs/ficha_proyecto.pdf` para subirla tanto a GitHub como a Moodle[cite: 1, 2]:
+
+### ANEXO B — FICHA BREVE DE ENTREGA DEL PROYECTO FINAL
+**Software de Código Abierto (Open Source) · Ingeniería de Software (4.º Semestre) · IUDC**[cite: 2]
+
+#### 1. Identificación del Equipo y del Proyecto
+| Campo | Información del Equipo |
+| :--- | :--- |
+| **Nombre del proyecto** | TechDiag-IA (Sistema Experto de Diagnóstico de Hardware)[cite: 4] |
+| **Reto elegido en Python** | Proyecto propio / Sistema Experto Basado en Reglas (`techdiag_ia.py`)[cite: 4] |
+| **Integrante 1 (Nombre y usuario GitHub)** | John Sebastian Narvaez Duran — `[@tu_usuario_github]`[cite: 2, 4] |
+| **Enlace al repositorio público en GitHub** | `[https://github.com/](https://github.com/)[tu-usuario]/techdiag-ia`[cite: 2] |
+| **Fecha de entrega** | `11 / 12 / 2026`[cite: 2] |
+
+#### 2. Selección y Justificación de la Licencia Open Source
+* **Licencia elegida:** `[ X ] MIT (Permisiva)` &nbsp;&nbsp; `[   ] GNU GPLv3 (Copyleft)` &nbsp;&nbsp; `[   ] Otra: ____________`[cite: 2]
+* **Justificación:**
+  > Seleccionamos la licencia **MIT** por su simplicidad, compatibilidad y enfoque permisivo dentro del ecosistema de código abierto[cite: 1, 2]. Esta licencia otorga a cualquier estudiante, docente o desarrollador la libertad total de ejecutar, estudiar, modificar y redistribuir el código fuente de TechDiag-IA —incluso dentro de herramientas propietarias o comerciales— bajo la única condición de conservar el aviso original de derechos de autor y exención de garantía, facilitando así el aprendizaje colaborativo sin barreras legales[cite: 1, 2].
+
+#### 3. Evidencia Verificable de Colaboración (Equipo Aliado)
+| Evidencia Comunitaria | Enlace / Dato Verificable |
+| :--- | :--- |
+| **Nombre del equipo aliado** | `[Nombres de los compañeros con quienes intercambiaron PR]`[cite: 2] |
+| **Enlace al Issue abierto** | `[https://github.com/](https://github.com/)[usuario-aliado]/[repo-aliado]/issues/[numero]`[cite: 2] |
+| **Enlace al Pull Request enviado** | `[https://github.com/](https://github.com/)[usuario-aliado]/[repo-aliado]/pull/[numero]`[cite: 2] |
+| **Enlace al Pull Request recibido (Merged)** | `[https://github.com/](https://github.com/)[tu-usuario]/techdiag-ia/pull/[numero]`[cite: 2] |
+
+#### 4. Reflexión Final del Equipo (máximo 5 líneas)
+> Al desarrollar **TechDiag-IA** con herramientas 100 % Open Source (Python, Git, GitHub, GIMP y LibreOffice), comprendimos que el código abierto va más allá de programar gratis: exige escribir código limpio, modular y bien documentado para que otros puedan auditarlo y mejorarlo[cite: 1, 2]. El mayor reto técnico fue gestionar el flujo colaborativo mediante *Fork*, ramas y *Pull Requests* sin generar conflictos, lo que nos permitió experimentar en la práctica cómo la revisión entre pares fortalece la calidad del software[cite: 1, 2].
+
+---
+
+### Recomendaciones rápidas antes de subir tu entrega
+1. **Ruta del script:** La rúbrica y la plantilla esperan el archivo principal en `src/app.py`[cite: 1, 3]. Puedes renombrar `techdiag_ia.py` a `src/app.py` (o dejar ambos sincronizados) para evitar que el docente tenga dudas al ejecutar el comando estándar[cite: 1].
+2. **Ruta de las imágenes:** Asegúrate de que la carpeta de imágenes se llame `img/` (con `img/banner.png` e `img/demo.png`), tal como indica la estructura oficial del proyecto en la guía[cite: 1].
+3. **Historial de Git:** Verifica con `git log --oneline` que tengas al menos **5 commits descriptivos** antes de la sustentación[cite: 1].
+
+<ElicitationsGroup message="¿Quieres que te ayude a preparar el siguiente paso de la entrega?">
+  <Elicitation label="Generar archivos descargables (README.md y ficha en Word/PDF)" query="Genera los archivos descargables para el README.md y la Ficha Breve de Entrega en formato DOCX con los datos de TechDiag-IA."/>
+  <Elicitation label="Preparar guion de sustentación de 5 minutos para la Sesión 19" query="Crea un guion de sustentación de 5 minutos para presentar TechDiag-IA en clase, cubriendo el código, la licencia MIT, el README y el Pull Request."/>
+  <Elicitation label="Sugerir 5 mensajes de commit siguiendo Conventional Commits" query="Dame 5 mensajes de commit claros usando Conventional Commits para registrar el desarrollo de TechDiag-IA en Git."/>
+</ElicitationsGroup>
