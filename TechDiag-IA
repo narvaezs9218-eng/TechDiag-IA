@@ -1,0 +1,100 @@
+"""
+TechDiag-IA: 
+Sistema Experto Basado en Reglas para Diagnóstico de Hardware
+Autor: John Sebastian Narvaez Duran 
+Asignatura: open_Source 
+"""
+
+def leer_sintoma_binario(pregunta: str) -> int:
+    """Captura y valida que la entrada del usuario sea estrictamente 0 o 1 (RF-02)."""
+    while True:
+        entrada = input(f"{pregunta} (1=Sí / 0=No): ").strip()
+        if entrada in ("0", "1"):
+            return int(entrada)
+        print("  [Error] Entrada inválida. Digite únicamente 1 o 0.")
+
+
+def capturar_sintomas() -> dict:
+    """Construye la Memoria de Trabajo con los hechos observados por el usuario (RF-01)."""
+    preguntas = {
+        "S1": "S1. ¿El equipo enciende luces o ventiladores al presionar el botón?",
+        "S2": "S2. ¿La placa base emite pitidos repetitivos (código POST)?",
+        "S3": "S3. ¿El monitor muestra imagen o señal de video?",
+        "S4": "S4. ¿El equipo se apaga o reinicia solo tras pocos minutos?",
+        "S5": "S5. ¿Aparece un mensaje de error de disco o 'No Bootable Device'?",
+        "S6": "S6. ¿Escucha ruidos mecánicos anómalos o ventiladores al máximo?"
+    }
+    return {clave: leer_sintoma_binario(texto) for clave, texto in preguntas.items()}
+
+
+def motor_inferencia(hechos: dict) -> dict:
+    """Evalúa la Base de Conocimiento mediante encadenamiento hacia adelante (RF-03)."""
+    s1, s2, s3 = hechos["S1"], hechos["S2"], hechos["S3"]
+    s4, s5, s6 = hechos["S4"], hechos["S5"], hechos["S6"]
+
+    if s1 == 0:
+        return {
+            "regla": "R1 (Falla de Alimentación / PSU)",
+            "diagnostico": "Falla crítica en Fuente de Poder (PSU), cable AC o botón de encendido.",
+            "criticidad": "ALTA",
+            "recomendacion": "Verificar tomacorriente, cable de poder, interruptor de PSU y conexiones ATX."
+        }
+    elif s1 == 1 and s2 == 1 and s3 == 0:
+        return {
+            "regla": "R2 (Falla de Memoria RAM)",
+            "diagnostico": "Falla de detección de Memoria RAM (módulo suelto, sucio o dañado).",
+            "criticidad": "ALTA",
+            "recomendacion": "Apagar equipo, retirar módulos RAM, limpiar contactos y reinsertar."
+        }
+    elif s1 == 1 and s2 == 0 and s3 == 0:
+        return {
+            "regla": "R3 (Falla de Salida de Video / GPU)",
+            "diagnostico": "Falla en Tarjeta Gráfica (GPU), cable HDMI/DisplayPort o monitor.",
+            "criticidad": "MEDIA-ALTA",
+            "recomendacion": "Comprobar cable de video, entrada del monitor y asentamiento de la GPU."
+        }
+    elif s1 == 1 and s3 == 1 and s4 == 1 and s6 == 1:
+        return {
+            "regla": "R4 (Sobrecalentamiento Térmico)",
+            "diagnostico": "Sobrecalentamiento de CPU/GPU por pasta térmica seca u obstrucción.",
+            "criticidad": "ALTA",
+            "recomendacion": "Limpiar disipadores, verificar giro de ventiladores y renovar pasta térmica."
+        }
+    elif s1 == 1 and s3 == 1 and s5 == 1:
+        return {
+            "regla": "R5 (Falla de Almacenamiento / Arranque)",
+            "diagnostico": "Falla en unidad SSD/HDD, cable SATA/M.2 o sistema operativo dañado.",
+            "criticidad": "MEDIA",
+            "recomendacion": "Revisar detección del disco en BIOS, reconectar cables SATA y verificar arranque."
+        }
+    else:
+        return {
+            "regla": "R6 (Estado Normal o Falla Intermitente)",
+            "diagnostico": "Sin falla crítica evidente en subsistemas principales.",
+            "criticidad": "BAJA",
+            "recomendacion": "Verificar periféricos externos o realizar monitoreo prolongado."
+        }
+
+
+def ejecutar_sistema():
+    print("=" * 77)
+    print("\n||                           | TECHDIAG-IA |                          ||")
+    print("||   Prototipo Core 1                                                   ||")
+    print("\n||=======================       <(*_*)>        ================================||\n")
+    print("=" * 77 )
+    
+    memoria_trabajo = capturar_sintomas()
+    resultado = motor_inferencia(memoria_trabajo)
+
+    print("\n" + "-" * 64)
+    print(f"Regla activada : {resultado['regla']}")
+    print(f"Diagnóstico    : {resultado['diagnostico']}")
+    print(f"Criticidad     : {resultado['criticidad']}")
+    print(f"Recomendación  : {resultado['recomendacion']}")
+    print("\nGracias por utilizar TechDiag-IA. ¡Hasta pronto!\n")
+    print("\n=====================    SVZ_INC    ============================")
+    print("-" * 64)
+
+
+if __name__ == "__main__":
+    ejecutar_sistema()
